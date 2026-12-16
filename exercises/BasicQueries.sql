@@ -5,7 +5,8 @@ USE movie_database;
 
 Sample table(s): movie
 */
-
+SELECT mov_title, mov_year
+FROM movie;
 
 /*
 2. From the following table, write a SQL query to find when the movie 'American Beauty' released. Return movie release year. 
