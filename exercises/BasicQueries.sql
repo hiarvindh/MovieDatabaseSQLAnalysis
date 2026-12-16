@@ -2,30 +2,35 @@ USE movie_database;
 
 /*
 1. From the following table, write a SQL query to find the name and year of the movies. Return movie title, movie release year.
+
 Sample table(s): movie
 */
 
 
 /*
 2. From the following table, write a SQL query to find when the movie 'American Beauty' released. Return movie release year. 
+
 Sample table(s): movie
 */
 
 
 /*
 3. From the following table, write a SQL query to find the movie that was released in 1999. Return movie title. 
+
 Sample table(s): movie
 */
 
 
 /*
 4. From the following table, write a SQL query to find those movies, which were released before 1998. Return movie title. 
+
 Sample table(s): movie
 */
 
 
 /*
 5. From the following tables, write a SQL query to find the name of all reviewers and movies together in a single list. 
+
 Sample table(s): movie, reviewer
 */
 
