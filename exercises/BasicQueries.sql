@@ -65,8 +65,7 @@ Sample table(s): movie
 
 
 /*
-10. From the following table, write a SQL query to find those actors with the first name 'Woody' and the last name 'Allen'. 
-Return actor ID. 
+10. From the following table, write a SQL query to find those actors with the first name 'Woody' and the last name 'Allen'. Return actor ID. 
 
 Sample table(s): actor
 */
