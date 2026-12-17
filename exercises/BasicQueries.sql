@@ -22,7 +22,9 @@ WHERE mov_title = 'American Beauty';
 
 Sample table(s): movie
 */
-
+SELECT mov_title
+FROM movie
+WHERE mov_year = 1999;
 
 /*
 4. From the following table, write a SQL query to find those movies, which were released before 1998. Return movie title. 
