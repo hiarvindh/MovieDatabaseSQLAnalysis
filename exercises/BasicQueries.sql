@@ -60,7 +60,12 @@ WHERE rating.rev_id = reviewer.rev_id AND rating.rev_stars >= 7 AND reviewer.rev
 
 Sample table(s): movie, rating
 */
-
+SELECT mov_title
+FROM movie
+WHERE mov_id NOT IN (
+    SELECT mov_id
+    FROM rating
+);
 
 /*
 8. From the following table, write a SQL query to find the movies with ID 905 or 907 or 917. Return movie title. 
