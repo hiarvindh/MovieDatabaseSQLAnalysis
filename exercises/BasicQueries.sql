@@ -53,7 +53,7 @@ Sample table(s): reviewer, rating
 */
 SELECT reviewer.rev_name
 FROM reviewer, rating
-WHERE rating.rev_id = reviewer.rev_id AND rating.rev_stars >= 7 and reviewer.rev_name IS NOT NULL;
+WHERE rating.rev_id = reviewer.rev_id AND rating.rev_stars >= 7 AND reviewer.rev_name IS NOT NULL;
 
 /*
 7. From the following tables, write a SQL query to find the movies without any rating. Return movie title. 
