@@ -31,7 +31,9 @@ WHERE mov_year = 1999;
 
 Sample table(s): movie
 */
-
+SELECT mov_title
+FROM movie
+WHERE mov_year < 1998;
 
 /*
 5. From the following tables, write a SQL query to find the name of all reviewers and movies together in a single list. 
