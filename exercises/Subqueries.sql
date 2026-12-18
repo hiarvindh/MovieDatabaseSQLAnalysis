@@ -79,7 +79,14 @@ WHERE mov_id IN (
 
 Sample table(s): movie, rating
 */
-
+SELECT DISTINCT mov_year
+FROM movie
+WHERE mov_id IN (
+    SELECT mov_id
+    FROM rating
+    WHERE rev_stars > 3
+)
+ORDER BY mov_year;
 
 /*
 7. From the following table, write a SQL query to search for movies that do not have any ratings. Return movie title.
