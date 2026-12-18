@@ -93,7 +93,12 @@ ORDER BY mov_year;
 
 Sample table(s): movie, rating
 */
-
+SELECT mov_title
+FROM movie
+WHERE mov_id NOT IN (
+    SELECT mov_id
+    FROM rating
+);
 
 /*
 8. From the following table, write a SQL query to find those reviewers who have not given a rating to certain films. Return reviewer name.
