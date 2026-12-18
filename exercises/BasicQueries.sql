@@ -84,7 +84,10 @@ Sort the result-set in ascending order by movie year. Return movie ID, movie tit
 
 Sample table(s): movie
 */
-
+SELECT mov_id, mov_title, mov_year
+FROM movie
+WHERE mov_title LIKE '%Boogie%Nights%'
+ORDER BY mov_year;
 
 /*
 10. From the following table, write a SQL query to find those actors with the first name 'Woody' and the last name 'Allen'. Return actor ID. 
