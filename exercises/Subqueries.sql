@@ -6,7 +6,17 @@ Return all the fields of actor table.
 
 Sample table(s): actor, movie_cast, movie
 */
-
+SELECT *
+FROM actor
+WHERE act_id IN (
+    SELECT act_id
+    FROM movie_cast
+    WHERE mov_id IN (
+        SELECT mov_id
+        FROM movie
+        WHERE mov_title = 'Annie Hall'
+    )
+);
 
 /*
 2. From the following tables, write a SQL query to find the director of a film that cast a role in 'Eyes Wide Shut'. Return director first name, last name.
