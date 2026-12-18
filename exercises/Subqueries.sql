@@ -23,7 +23,21 @@ WHERE act_id IN (
 
 Sample table(s): director, movie_direction, movie_cast, movie
 */
-
+SELECT dir_fname, dir_lname
+FROM director
+WHERE dir_id IN (
+    SELECT dir_id
+    FROM movie_direction
+    WHERE mov_id IN (
+        SELECT mov_id
+        FROM movie_cast
+        WHERE mov_id IN (
+            SELECT mov_id
+            FROM movie
+            WHERE mov_title = 'Eyes Wide Shut'
+        )
+    )
+);
 
 /*
 3. From the following table, write a SQL query to find those movies that have been released in countries other than the United Kingdom. Return movie title, movie year, movie time, and date of release, releasing country.
