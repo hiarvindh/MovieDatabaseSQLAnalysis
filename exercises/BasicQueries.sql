@@ -72,7 +72,11 @@ WHERE mov_id NOT IN (
 
 Sample table(s): movie
 */
-
+SELECT mov_title
+FROM movie
+WHERE mov_id IN (
+    905, 907, 917
+);
 
 /*
 9. From the following table, write a SQL query to find the movie titles that contain the word 'Boogie Nights'. 
