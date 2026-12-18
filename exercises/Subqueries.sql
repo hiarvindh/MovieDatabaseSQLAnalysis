@@ -44,7 +44,9 @@ WHERE dir_id IN (
 
 Sample table(s): movie
 */
-
+SELECT mov_title, mov_year, mov_time, mov_dt_rel AS Date_of_Release, mov_rel_country AS Releasing_Country
+FROM movie
+WHERE mov_rel_country NOT IN ('UK');
 
 /*
 4. From the following tables, write a SQL query to find for movies whose reviewer is unknown. Return movie title, year, release date, director first name, last name, actor first name, last name.
