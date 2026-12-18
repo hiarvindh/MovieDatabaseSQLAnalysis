@@ -94,3 +94,6 @@ ORDER BY mov_year;
 
 Sample table(s): actor
 */
+SELECT act_id
+FROM actor
+WHERE act_fname = 'Woody' and act_lname = 'Allen';
