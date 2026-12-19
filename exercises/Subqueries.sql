@@ -105,7 +105,13 @@ WHERE mov_id NOT IN (
 
 Sample table(s): reviewer, rating
 */
-
+SELECT DISTINCT rev_name
+FROM reviewer
+WHERE rev_id IN (
+    SELECT rev_id
+    FROM rating
+    WHERE rev_stars IS NULL
+);
 
 /*
 9. From the following tables, write a SQL query to find movies that have been reviewed by a reviewer and received a rating. Sort the result-set in ascending order by reviewer name, movie title, review Stars. Return reviewer name, movie title, review Stars.
