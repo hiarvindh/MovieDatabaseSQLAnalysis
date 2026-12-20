@@ -44,7 +44,12 @@ WHERE role IS NOT NULL AND movie.mov_title = 'Eyes Wide Shut' AND movie_cast.mov
 
 Sample table(s): director, movie_direction, movie_cast, movie
 */
-
+SELECT director.dir_fname, director.dir_lname, movie.mov_title
+FROM director
+NATURAL JOIN movie_direction
+NATURAL JOIN movie_cast
+NATURAL JOIN movie
+WHERE movie_cast.role = 'Sean Maguire';
 
 /*
 5. From the following tables, write a SQL query to find out which actors have not appeared in any movies between 1990 and 2000 (Begin and end values are included.). Return actor first name, last name, movie title and release year.
