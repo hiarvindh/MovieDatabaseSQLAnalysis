@@ -171,7 +171,17 @@ WHERE rev_id IN (
 
 Sample table(s): reviewer, rating, movie
 */
-
+SELECT mov_title
+FROM movie
+WHERE mov_id IN (
+    SELECT mov_id
+    FROM rating
+    WHERE rev_id NOT IN (
+        SELECT rev_id
+        FROM reviewer
+        WHERE rev_name = 'Paul Monks'
+    )
+);
 
 /*
 14. From the following table, write a SQL query to find the movies with the lowest ratings. Return reviewer name, movie title, and number of stars for those movies.
