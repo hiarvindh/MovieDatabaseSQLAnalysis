@@ -56,7 +56,13 @@ WHERE movie_cast.role = 'Sean Maguire';
 
 Sample table(s): actor, movie_cast, movie
 */
-
+SELECT actor.act_fname, actor.act_lname, movie.mov_title, movie.mov_year
+FROM actor
+JOIN movie_cast
+ON actor.act_id = movie_cast.act_id
+JOIN movie
+ON movie_cast.mov_id = movie.mov_id
+WHERE mov_year NOT BETWEEN 1990 AND 2000;
 
 /*
 6. From the following tables, write a SQL query to find the directors who have directed films in a variety of genres. Group the result set on director first name, last name and generic title. Sort the result-set in ascending order by director first name and last name. Return director first name, last name and number of genres movies.
