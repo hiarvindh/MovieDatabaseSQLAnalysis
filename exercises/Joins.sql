@@ -29,7 +29,15 @@ WHERE movie.mov_title = 'Annie Hall';
 
 Sample table(s): director, movie_direction, movie_cast, movie
 */
-
+SELECT director.dir_fname, director.dir_lname, movie.mov_title
+FROM director
+JOIN movie_direction
+ON director.dir_id = movie_direction.dir_id
+JOIN movie
+ON movie_direction.mov_id = movie.mov_id
+JOIN movie_cast
+ON movie.mov_id = movie_cast.mov_id
+WHERE role IS NOT NULL AND movie.mov_title = 'Eyes Wide Shut' AND movie_cast.mov_id = movie.mov_id;
 
 /*
 4. From the following tables, write a SQL query to find the director of a movie that cast a role as Sean Maguire. Return director first name, last name and movie title.
