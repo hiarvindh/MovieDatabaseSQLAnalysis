@@ -5,7 +5,11 @@ USE movie_database;
 
 Sample table(s): reviewer, rating
 */
-
+SELECT reviewer.rev_name
+FROM reviewer
+JOIN rating
+ON reviewer.rev_id = rating.rev_id
+WHERE rating.rev_stars IS NULL;
 
 /*
 2. From the following tables, write a SQL query to find out who was cast in the movie 'Annie Hall'. Return actor first name, last name and role.
