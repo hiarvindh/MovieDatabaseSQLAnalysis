@@ -118,7 +118,14 @@ WHERE rev_id IN (
 
 Sample table(s): reviewer, rating, movie
 */
-
+SELECT reviewer.rev_name, movie.mov_title, rating.rev_stars
+FROM reviewer 
+JOIN rating 
+ON reviewer.rev_id = rating.rev_id
+JOIN movie
+ON rating.mov_id = movie.mov_id
+WHERE reviewer.rev_name IS NOT NULL AND rating.rev_stars IS NOT NULL
+ORDER BY rev_name, mov_title, rev_stars;
 
 /*
 10. From the following table, write a SQL query to find movies that have been reviewed by a reviewer and received a rating. Group the result set on reviewer's name, movie title. Return reviewer's name, movie title.
