@@ -118,7 +118,11 @@ ORDER BY movie.mov_dt_rel DESC;
 
 Sample table(s): movie, genres, movie_genres
 */
-
+SELECT genres.gen_title, AVG(movie.mov_time) AS average_time, COUNT(gen_title) AS number_of_movies_in_genre
+FROM movie
+NATURAL JOIN movie_genres
+NATURAL JOIN genres
+GROUP BY gen_title;
 
 /*
 11. From the following table, write a SQL query to find movies with the shortest duration. Return movie title, movie year, director first name, last name, actor first name, last name and role.
