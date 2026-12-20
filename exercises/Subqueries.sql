@@ -154,7 +154,17 @@ ORDER BY mov_title;
 
 Sample table(s): reviewer, rating, movie
 */
-
+SELECT rev_name
+FROM reviewer
+WHERE rev_id IN (
+    SELECT rev_id
+    FROM rating
+    WHERE mov_id IN (
+        SELECT mov_id
+        FROM movie
+        WHERE mov_title = 'American Beauty'
+    )
+);
 
 /*
 13. From the following table, write a SQL query to find the movies that have not been reviewed by any reviewer body other than 'Paul Monks'. Return movie title.
