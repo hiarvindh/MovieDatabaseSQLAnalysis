@@ -129,7 +129,16 @@ GROUP BY gen_title;
 
 Sample table(s): movie, actor, director, movie_direction, movie_cast
 */
-
+SELECT movie.mov_title, movie.mov_year, director.dir_fname, director.dir_lname, actor.act_fname, actor.act_lname, movie_cast.role
+FROM movie
+NATURAL JOIN movie_direction
+NATURAL JOIN director
+NATURAL JOIN movie_cast
+NATURAL JOIN actor
+WHERE mov_time = (
+    SELECT MIN(mov_time)
+    FROM movie
+);
 
 /*
 12. From the following table, write a SQL query to find the years in which a movie received a rating of 3 or 4. Sort the result in increasing order on movie year.
