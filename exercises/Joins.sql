@@ -92,7 +92,12 @@ NATURAL JOIN genres;
 
 Sample table(s): movie, genres, movie_genres, director, movie_direction
 */
-
+SELECT mov_title, mov_year, gen_title, dir_fname, dir_lname
+FROM movie
+NATURAL JOIN movie_genres
+NATURAL JOIN genres
+NATURAL JOIN movie_direction
+NATURAL JOIN director;
 
 /*
 9. From the following tables, write a SQL query to find the movies released before 1st January 1989. Sort the result-set in descending order by date of release. Return movie title, release year, date of release, duration, and first and last name of the director.
