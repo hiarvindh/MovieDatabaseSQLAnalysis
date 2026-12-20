@@ -69,7 +69,13 @@ WHERE mov_year NOT BETWEEN 1990 AND 2000;
 
 Sample table(s): director, movie_direction, genres, movie_genres
 */
-
+SELECT dir_fname, dir_lname, gen_title, COUNT(gen_title)
+FROM director
+NATURAL JOIN movie_direction
+NATURAL JOIN movie_genres
+NATURAL JOIN genres
+GROUP BY dir_fname, dir_lname, gen_title
+ORDER BY dir_fname, dir_lname;
 
 /*
 7. From the following tables, write a SQL query to find the movies with year and genres. Return movie title, movie year and generic title.
