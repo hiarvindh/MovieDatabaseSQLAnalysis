@@ -16,7 +16,13 @@ WHERE rating.rev_stars IS NULL;
 
 Sample table(s): actor, movie_cast, movie
 */
-
+SELECT actor.act_fname, actor.act_lname, movie_cast.role
+FROM actor
+JOIN movie_cast
+ON actor.act_id = movie_cast.act_id
+JOIN movie
+ON movie_cast.mov_id = movie.mov_id
+WHERE movie.mov_title = 'Annie Hall';
 
 /*
 3. From the following tables, write a SQL query to find the director who directed a movie that featured a role in 'Eyes Wide Shut'. Return director first name, last name and movie title.
