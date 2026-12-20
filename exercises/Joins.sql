@@ -82,7 +82,10 @@ ORDER BY dir_fname, dir_lname;
 
 Sample table(s): movie, genres, movie_genres
 */
-
+SELECT movie.mov_title, movie.mov_year, genres.gen_title
+FROM movie
+NATURAL JOIN movie_genres
+NATURAL JOIN genres;
 
 /*
 8. From the following tables, write a SQL query to find all the movies with year, genres, and name of the director.
