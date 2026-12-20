@@ -143,7 +143,11 @@ HAVING COUNT(*) > 1;
 
 Sample table(s): rating, movie
 */
-
+SELECT movie.mov_title, MAX(rating.rev_stars)
+FROM movie, rating
+WHERE movie.mov_id = rating.mov_id AND rating.rev_stars IS NOT NULL
+GROUP BY mov_title
+ORDER BY mov_title;
 
 /*
 12. From the following tables, write a SQL query to find all reviewers who rated the movie 'American Beauty'. Return reviewer name.
