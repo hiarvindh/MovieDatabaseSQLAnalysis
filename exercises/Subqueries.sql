@@ -217,3 +217,15 @@ WHERE mov_id IN (
 
 Sample table(s): movie, movie_cast, actor
 */
+SELECT mov_title
+FROM movie
+WHERE mov_id IN (
+    SELECT mov_id 
+    FROM movie_cast
+    WHERE act_id IN (
+        SELECT act_id
+        FROM movie_cast
+        GROUP BY act_id
+        HAVING COUNT(act_id) > 1
+    )
+);
